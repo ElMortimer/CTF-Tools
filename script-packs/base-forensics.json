@@ -1,0 +1,56 @@
+{
+  "id": "base-forensics",
+  "name": "Forensics",
+  "scripts": [
+    {
+      "id": "exif-metadata",
+      "name": "exiftool",
+      "description": "Metadata from images/docs.",
+      "category": "forensics",
+      "inputs": [
+        { "id": "file", "label": "File path", "required": true, "placeholder": "./artifacts/image.jpg" }
+      ],
+      "commandTemplate": "exiftool {{file|sh}}"
+    },
+    {
+      "id": "binwalk-scan",
+      "name": "binwalk",
+      "description": "Embedded files / signatures.",
+      "category": "forensics",
+      "inputs": [
+        { "id": "file", "label": "File path", "required": true, "placeholder": "./artifacts/firmware.bin" }
+      ],
+      "commandTemplate": "binwalk {{file|sh}}"
+    },
+    {
+      "id": "foremost",
+      "name": "foremost — extract",
+      "description": "Carve files to output dir (creates foremost output in cwd).",
+      "category": "forensics",
+      "inputs": [
+        { "id": "file", "label": "File path", "required": true, "placeholder": "./artifacts/disk.img" }
+      ],
+      "commandTemplate": "foremost -i {{file|sh}} -o ./artifacts/foremost-out"
+    },
+    {
+      "id": "steghide-extract",
+      "name": "steghide extract",
+      "description": "Extract hidden data; password prompted in terminal.",
+      "category": "forensics",
+      "inputs": [
+        { "id": "file", "label": "Cover image", "required": true, "placeholder": "./artifacts/sus.jpg" }
+      ],
+      "commandTemplate": "steghide extract -sf {{file|sh}}"
+    },
+    {
+      "id": "zsteg-png",
+      "name": "zsteg (PNG)",
+      "description": "LSB stego checks for PNG/BMP (install zsteg if missing).",
+      "category": "forensics",
+      "inputs": [
+        { "id": "file", "label": "PNG path", "required": true, "placeholder": "./artifacts/chall.png" }
+      ],
+      "commandTemplate": "zsteg {{file|sh}}"
+    }
+  ]
+}

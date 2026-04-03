@@ -1,0 +1,36 @@
+{
+  "id": "base-osint",
+  "name": "OSINT quick hits",
+  "scripts": [
+    {
+      "id": "whois",
+      "name": "whois domain",
+      "description": "Lookup domain registration (if whois installed).",
+      "category": "recon",
+      "inputs": [
+        { "id": "domain", "label": "Domain", "required": true, "placeholder": "example.com" }
+      ],
+      "commandTemplate": "whois {{domain|sh}}"
+    },
+    {
+      "id": "dig-any",
+      "name": "dig ANY",
+      "description": "DNS ANY query.",
+      "category": "recon",
+      "inputs": [
+        { "id": "host", "label": "Host", "required": true, "placeholder": "target.com" }
+      ],
+      "commandTemplate": "dig +short ANY {{host|sh}}"
+    },
+    {
+      "id": "dig-txt",
+      "name": "dig TXT",
+      "description": "Often used for verification records / flags.",
+      "category": "recon",
+      "inputs": [
+        { "id": "host", "label": "Host", "required": true, "placeholder": "target.com" }
+      ],
+      "commandTemplate": "dig +short TXT {{host|sh}}"
+    }
+  ]
+}

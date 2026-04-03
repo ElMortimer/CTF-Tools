@@ -1,0 +1,58 @@
+{
+  "id": "base-crypto",
+  "name": "Crypto & hashes",
+  "scripts": [
+    {
+      "id": "hash-identify",
+      "name": "hashid",
+      "description": "Guess hash algorithm from a sample.",
+      "category": "crypto",
+      "inputs": [
+        { "id": "hash", "label": "Hash", "required": true, "placeholder": "5f4dcc3b5aa765d61d8327deb882cf99" }
+      ],
+      "commandTemplate": "echo {{hash|sh}} | hashid"
+    },
+    {
+      "id": "john-wordlist",
+      "name": "John — wordlist",
+      "description": "Crack hashes from a file with a wordlist.",
+      "category": "crypto",
+      "inputs": [
+        { "id": "hashFile", "label": "Hash file", "required": true, "placeholder": "./loot/hashes.txt" },
+        { "id": "wordlist", "label": "Wordlist", "required": true, "placeholder": "/usr/share/wordlists/rockyou.txt" }
+      ],
+      "commandTemplate": "john --wordlist={{wordlist|sh}} {{hashFile|sh}}"
+    },
+    {
+      "id": "john-show",
+      "name": "John — show cracked",
+      "description": "Show cracked passwords for a john pot.",
+      "category": "crypto",
+      "inputs": [
+        { "id": "hashFile", "label": "Hash file", "required": true, "placeholder": "./loot/hashes.txt" }
+      ],
+      "commandTemplate": "john --show {{hashFile|sh}}"
+    },
+    {
+      "id": "openssl-decrypt",
+      "name": "OpenSSL decrypt (aes-256-cbc)",
+      "description": "Decrypt file; you will be prompted for password in terminal.",
+      "category": "crypto",
+      "inputs": [
+        { "id": "infile", "label": "Encrypted file", "required": true, "placeholder": "./loot/secret.enc" },
+        { "id": "outfile", "label": "Output file", "required": true, "placeholder": "./artifacts/decrypted.bin" }
+      ],
+      "commandTemplate": "openssl enc -d -aes-256-cbc -in {{infile|sh}} -out {{outfile|sh}}"
+    },
+    {
+      "id": "xxd-head",
+      "name": "xxd — head",
+      "description": "Hex dump first lines of a file.",
+      "category": "crypto",
+      "inputs": [
+        { "id": "file", "label": "File", "required": true, "placeholder": "./loot/cipher.bin" }
+      ],
+      "commandTemplate": "xxd {{file|sh}} | head -n 40"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "base-misc",
+  "name": "Misc helpers",
+  "scripts": [
+    {
+      "id": "http-headers",
+      "name": "curl — HEAD",
+      "description": "Response headers only.",
+      "category": "misc",
+      "inputs": [
+        { "id": "url", "label": "URL", "required": true, "placeholder": "http://target" }
+      ],
+      "commandTemplate": "curl -sS -I {{url|sh}}"
+    },
+    {
+      "id": "extract-zip",
+      "name": "unzip",
+      "description": "Extract into ./artifacts/unzipped",
+      "category": "misc",
+      "inputs": [
+        { "id": "file", "label": "Zip path", "required": true, "placeholder": "./artifacts/challenge.zip" }
+      ],
+      "commandTemplate": "unzip -o {{file|sh}} -d ./artifacts/unzipped"
+    },
+    {
+      "id": "extract-tar",
+      "name": "tar extract",
+      "description": "Extract .tar.gz",
+      "category": "misc",
+      "inputs": [
+        { "id": "file", "label": "Archive", "required": true, "placeholder": "./artifacts/chall.tar.gz" }
+      ],
+      "commandTemplate": "mkdir -p ./artifacts/tar-out && tar -xvf {{file|sh}} -C ./artifacts/tar-out"
+    },
+    {
+      "id": "md5sum",
+      "name": "md5sum",
+      "description": "Quick file hash.",
+      "category": "misc",
+      "inputs": [
+        { "id": "file", "label": "File", "required": true, "placeholder": "./loot/file.bin" }
+      ],
+      "commandTemplate": "md5sum {{file|sh}}"
+    },
+    {
+      "id": "sha256sum",
+      "name": "sha256sum",
+      "description": "Quick file hash.",
+      "category": "misc",
+      "inputs": [
+        { "id": "file", "label": "File", "required": true, "placeholder": "./loot/file.bin" }
+      ],
+      "commandTemplate": "sha256sum {{file|sh}}"
+    }
+  ]
+}

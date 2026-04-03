@@ -1,0 +1,47 @@
+{
+  "id": "base-rev",
+  "name": "Reverse engineering",
+  "scripts": [
+    {
+      "id": "file-info",
+      "name": "file",
+      "description": "Magic/type detection.",
+      "category": "rev",
+      "inputs": [
+        { "id": "file", "label": "File path", "required": true, "placeholder": "./binaries/chall" }
+      ],
+      "commandTemplate": "file {{file|sh}}"
+    },
+    {
+      "id": "objdump-head",
+      "name": "objdump (partial)",
+      "description": "Disassembly preview.",
+      "category": "rev",
+      "inputs": [
+        { "id": "file", "label": "File path", "required": true, "placeholder": "./binaries/chall" }
+      ],
+      "commandTemplate": "objdump -d {{file|sh}} | head -n 200"
+    },
+    {
+      "id": "radare-analysis",
+      "name": "r2 one-shot",
+      "description": "Functions + strings then quit.",
+      "category": "rev",
+      "inputs": [
+        { "id": "file", "label": "File path", "required": true, "placeholder": "./binaries/chall" }
+      ],
+      "commandTemplate": "r2 -A {{file|sh}} -qc 'afl; iz; q'"
+    },
+    {
+      "id": "strings-length",
+      "name": "strings (min len)",
+      "description": "Longer strings only.",
+      "category": "rev",
+      "inputs": [
+        { "id": "file", "label": "File path", "required": true, "placeholder": "./binaries/chall" },
+        { "id": "len", "label": "Min length", "required": true, "placeholder": "10" }
+      ],
+      "commandTemplate": "strings -n {{len|sh}} {{file|sh}} | head -n 200"
+    }
+  ]
+}

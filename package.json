@@ -1,0 +1,15 @@
+{
+  "name": "ctf-toolkit",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "smoke": "node tests/smoke.js"
+  },
+  "dependencies": {
+    "node-pty": "^1.1.0"
+  },
+  "devDependencies": {
+    "electron": "^41.1.1"
+  }
+}

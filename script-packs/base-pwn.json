@@ -1,0 +1,46 @@
+{
+  "id": "base-pwn",
+  "name": "Pwn & binaries",
+  "scripts": [
+    {
+      "id": "checksec",
+      "name": "checksec",
+      "description": "RELRO, NX, PIE, Canary, RPATH…",
+      "category": "pwn",
+      "inputs": [
+        { "id": "binary", "label": "Binary path", "required": true, "placeholder": "./binaries/chall" }
+      ],
+      "commandTemplate": "checksec --file={{binary|sh}}"
+    },
+    {
+      "id": "strings-grep",
+      "name": "strings | rg",
+      "description": "Hunt obvious flag-like strings.",
+      "category": "pwn",
+      "inputs": [
+        { "id": "binary", "label": "Binary path", "required": true, "placeholder": "./binaries/chall" }
+      ],
+      "commandTemplate": "strings {{binary|sh}} | rg -i 'flag|ctf|pass|key'"
+    },
+    {
+      "id": "ltrace",
+      "name": "ltrace (few calls)",
+      "description": "Trace library calls; useful for password checks.",
+      "category": "pwn",
+      "inputs": [
+        { "id": "binary", "label": "Binary path", "required": true, "placeholder": "./binaries/chall" }
+      ],
+      "commandTemplate": "ltrace -e '*' {{binary|sh}} 2>&1 | head -n 80"
+    },
+    {
+      "id": "xxd-binary-head",
+      "name": "xxd — head",
+      "description": "Quick hex peek at binary.",
+      "category": "pwn",
+      "inputs": [
+        { "id": "binary", "label": "Binary path", "required": true, "placeholder": "./binaries/chall" }
+      ],
+      "commandTemplate": "xxd {{binary|sh}} | head -n 24"
+    }
+  ]
+}

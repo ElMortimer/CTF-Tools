@@ -1,0 +1,56 @@
+{
+  "id": "base-encoding",
+  "name": "Encoding & Strings",
+  "scripts": [
+    {
+      "id": "b64-decode",
+      "name": "Base64 decode",
+      "description": "Decode a base64 string to stdout.",
+      "category": "misc",
+      "inputs": [
+        { "id": "value", "label": "Base64", "required": true, "placeholder": "ZmxhZ3t0ZXN0fQ==" }
+      ],
+      "commandTemplate": "echo {{value|sh}} | base64 -d"
+    },
+    {
+      "id": "b64-encode",
+      "name": "Base64 encode",
+      "description": "Encode plain text to base64 (no newline).",
+      "category": "misc",
+      "inputs": [
+        { "id": "value", "label": "Plain text", "required": true, "placeholder": "flag{test}" }
+      ],
+      "commandTemplate": "echo -n {{value|sh}} | base64"
+    },
+    {
+      "id": "hex-decode",
+      "name": "Hex dump to binary",
+      "description": "Convert hex string to bytes (xxd -r).",
+      "category": "misc",
+      "inputs": [
+        { "id": "hex", "label": "Hex (no spaces)", "required": true, "placeholder": "666c6167" }
+      ],
+      "commandTemplate": "echo {{hex|sh}} | xxd -r -p"
+    },
+    {
+      "id": "rot13",
+      "name": "ROT13",
+      "description": "Classic ROT13 via tr.",
+      "category": "misc",
+      "inputs": [
+        { "id": "text", "label": "Text", "required": true, "placeholder": "synt{grfg}" }
+      ],
+      "commandTemplate": "echo {{text|sh}} | tr 'A-Za-z' 'N-ZA-Mn-za-m'"
+    },
+    {
+      "id": "strings-file",
+      "name": "Strings (file)",
+      "description": "Print printable strings from a file.",
+      "category": "misc",
+      "inputs": [
+        { "id": "file", "label": "File path", "required": true, "placeholder": "./bin/x" }
+      ],
+      "commandTemplate": "strings -n 8 {{file|sh}}"
+    }
+  ]
+}

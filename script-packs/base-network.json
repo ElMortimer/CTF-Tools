@@ -1,0 +1,47 @@
+{
+  "id": "base-network",
+  "name": "Network & HTTP",
+  "scripts": [
+    {
+      "id": "curl-headers",
+      "name": "curl — headers only",
+      "description": "Fetch response headers.",
+      "category": "web",
+      "inputs": [
+        { "id": "url", "label": "URL", "required": true, "placeholder": "http://target/" }
+      ],
+      "commandTemplate": "curl -sS -D - -o /dev/null {{url|sh}}"
+    },
+    {
+      "id": "curl-full",
+      "name": "curl — full GET",
+      "description": "GET page body to stdout.",
+      "category": "web",
+      "inputs": [
+        { "id": "url", "label": "URL", "required": true, "placeholder": "http://target/" }
+      ],
+      "commandTemplate": "curl -sS {{url|sh}}"
+    },
+    {
+      "id": "wget-mirror-one",
+      "name": "wget — single file",
+      "description": "Download one URL to current directory.",
+      "category": "web",
+      "inputs": [
+        { "id": "url", "label": "URL", "required": true, "placeholder": "http://target/file" }
+      ],
+      "commandTemplate": "wget -nv {{url|sh}}"
+    },
+    {
+      "id": "nc-banner",
+      "name": "nc — grab banner",
+      "description": "Quick TCP connect and read banner.",
+      "category": "recon",
+      "inputs": [
+        { "id": "host", "label": "Host", "required": true, "placeholder": "10.10.10.10" },
+        { "id": "port", "label": "Port", "required": true, "placeholder": "80" }
+      ],
+      "commandTemplate": "nc -nv -w 3 {{host|sh}} {{port|sh}}"
+    }
+  ]
+}

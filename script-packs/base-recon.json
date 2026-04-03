@@ -1,0 +1,59 @@
+{
+  "id": "base-recon",
+  "name": "Recon & scanning",
+  "scripts": [
+    {
+      "id": "nmap-basic",
+      "name": "Nmap — default scripts + version",
+      "description": "Standard CTF-style TCP scan.",
+      "category": "recon",
+      "inputs": [
+        { "id": "target", "label": "Target", "required": true, "placeholder": "10.10.10.10" }
+      ],
+      "commandTemplate": "nmap -sC -sV {{target|sh}}"
+    },
+    {
+      "id": "nmap-quick",
+      "name": "Nmap — quick top ports",
+      "description": "Faster initial sweep.",
+      "category": "recon",
+      "inputs": [
+        { "id": "target", "label": "Target", "required": true, "placeholder": "10.10.10.10" }
+      ],
+      "commandTemplate": "nmap -Pn -T4 --top-ports 1000 {{target|sh}}"
+    },
+    {
+      "id": "nmap-udp-top",
+      "name": "Nmap — UDP top (slow)",
+      "description": "Quick UDP top ports; can take a while.",
+      "category": "recon",
+      "inputs": [
+        { "id": "target", "label": "Target", "required": true, "placeholder": "10.10.10.10" }
+      ],
+      "commandTemplate": "nmap -sU --top-ports 50 {{target|sh}}"
+    },
+    {
+      "id": "ffuf-dir",
+      "name": "ffuf — directory",
+      "description": "Fuzz directories; URL must include FUZZ.",
+      "category": "recon",
+      "inputs": [
+        { "id": "url", "label": "URL", "required": true, "placeholder": "http://target/FUZZ" },
+        { "id": "wordlist", "label": "Wordlist", "required": true, "placeholder": "/usr/share/wordlists/dirb/common.txt" }
+      ],
+      "commandTemplate": "ffuf -u {{url|sh}} -w {{wordlist|sh}}"
+    },
+    {
+      "id": "ffuf-vhost",
+      "name": "ffuf — vhost",
+      "description": "Virtual host fuzzing (Host header).",
+      "category": "recon",
+      "inputs": [
+        { "id": "url", "label": "Base URL (IP or host)", "required": true, "placeholder": "http://10.10.10.10" },
+        { "id": "domain", "label": "Base domain", "required": true, "placeholder": "megacorp.local" },
+        { "id": "wordlist", "label": "Wordlist", "required": true, "placeholder": "/usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt" }
+      ],
+      "commandTemplate": "ffuf -u {{url|sh}} -w {{wordlist|sh}} -H 'Host: FUZZ.{{domain|sh}}'"
+    }
+  ]
+}

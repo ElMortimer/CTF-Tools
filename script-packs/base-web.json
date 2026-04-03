@@ -1,0 +1,68 @@
+{
+  "id": "base-web",
+  "name": "Web application",
+  "scripts": [
+    {
+      "id": "feroxbuster-recursive",
+      "name": "Feroxbuster — extensions",
+      "description": "Recursive content discovery with common web extensions.",
+      "category": "web",
+      "inputs": [
+        { "id": "url", "label": "Base URL", "required": true, "placeholder": "http://target" }
+      ],
+      "commandTemplate": "feroxbuster -u {{url|sh}} -x php,txt,html,js"
+    },
+    {
+      "id": "gobuster-dir",
+      "name": "Gobuster — dir mode",
+      "description": "Directory brute-force with wordlist.",
+      "category": "web",
+      "inputs": [
+        { "id": "url", "label": "URL", "required": true, "placeholder": "http://target/" },
+        { "id": "wordlist", "label": "Wordlist", "required": true, "placeholder": "/usr/share/wordlists/dirb/common.txt" }
+      ],
+      "commandTemplate": "gobuster dir -u {{url|sh}} -w {{wordlist|sh}} -t 50"
+    },
+    {
+      "id": "sqlmap-basic",
+      "name": "sqlmap — batch",
+      "description": "Basic automated SQL injection testing.",
+      "category": "web",
+      "inputs": [
+        { "id": "url", "label": "Injectable URL", "required": true, "placeholder": "http://target/item.php?id=1" }
+      ],
+      "commandTemplate": "sqlmap -u {{url|sh}} --batch"
+    },
+    {
+      "id": "nikto-scan",
+      "name": "Nikto — host scan",
+      "description": "Web server misconfiguration scan.",
+      "category": "web",
+      "inputs": [
+        { "id": "host", "label": "Host:port", "required": true, "placeholder": "http://target" }
+      ],
+      "commandTemplate": "nikto -h {{host|sh}}"
+    },
+    {
+      "id": "whatweb",
+      "name": "WhatWeb",
+      "description": "Fingerprint web technologies.",
+      "category": "web",
+      "inputs": [
+        { "id": "url", "label": "URL", "required": true, "placeholder": "http://target" }
+      ],
+      "commandTemplate": "whatweb -a 1 {{url|sh}}"
+    },
+    {
+      "id": "wfuzz-basic",
+      "name": "wfuzz — simple",
+      "description": "Fuzz a single FUZZ slot (install wfuzz if needed).",
+      "category": "web",
+      "inputs": [
+        { "id": "url", "label": "URL with FUZZ", "required": true, "placeholder": "http://target/FUZZ" },
+        { "id": "wordlist", "label": "Wordlist", "required": true, "placeholder": "/usr/share/wordlists/dirb/common.txt" }
+      ],
+      "commandTemplate": "wfuzz -c -z file,{{wordlist|sh}} {{url|sh}}"
+    }
+  ]
+}
